@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StudyPlanner — Organize your study sessions</title>
+  <meta name="description" content="A simple, offline study planner to track tasks, subjects, and deadlines." />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo">📚</span>
+      <h1>StudyPlanner</h1>
+    </div>
+    <button id="themeToggle" class="icon-btn" title="Toggle dark mode" aria-label="Toggle theme">🌙</button>
+  </header>
+
+  <main class="container">
+    <!-- Stats -->
+    <section class="stats" aria-label="Progress overview">
+      <div class="stat-card">
+        <span class="stat-num" id="statTotal">0</span>
+        <span class="stat-label">Total tasks</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-num" id="statDone">0</span>
+        <span class="stat-label">Completed</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-num" id="statDue">0</span>
+        <span class="stat-label">Due soon</span>
+      </div>
+      <div class="stat-card progress-card">
+        <div class="progress-ring-wrap">
+          <span class="stat-num" id="statPct">0%</span>
+        </div>
+        <span class="stat-label">Progress</span>
+        <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+      </div>
+    </section>
+
+    <!-- Add task -->
+    <section class="panel">
+      <h2>Add a study task</h2>
+      <form id="taskForm" class="task-form" autocomplete="off">
+        <div class="field grow">
+          <label for="title">Task</label>
+          <input type="text" id="title" placeholder="e.g. Revise chapter 4 — SQL joins" required maxlength="120" />
+        </div>
+        <div class="field">
+          <label for="subject">Subject</label>
+          <input type="text" id="subject" placeholder="e.g. Databases" maxlength="40" />
+        </div>
+        <div class="field">
+          <label for="due">Due date</label>
+          <input type="date" id="due" />
+        </div>
+        <div class="field">
+          <label for="priority">Priority</label>
+          <select id="priority">
+            <option value="low">Low</option>
+            <option value="medium" selected>Medium</option>
+            <option value="high">High</option>
+          </select>
+        </div>
+        <button type="submit" class="btn-primary">Add task</button>
+      </form>
+    </section>
+
+    <!-- Controls -->
+    <section class="controls">
+      <div class="filters" id="filters">
+        <button class="chip active" data-filter="all">All</button>
+        <button class="chip" data-filter="active">Active</button>
+        <button class="chip" data-filter="done">Completed</button>
+      </div>
+      <div class="control-right">
+        <input type="search" id="searchBox" placeholder="Search tasks…" aria-label="Search tasks" />
+        <select id="sortBy" aria-label="Sort tasks">
+          <option value="due">Sort: Due date</option>
+          <option value="priority">Sort: Priority</option>
+          <option value="created">Sort: Newest</option>
+        </select>
+      </div>
+    </section>
+
+    <!-- Task list -->
+    <section>
+      <ul id="taskList" class="task-list"></ul>
+      <p id="emptyState" class="empty">No tasks yet. Add your first study task above! ✨</p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>Built with plain HTML, CSS &amp; JavaScript · Your data is saved locally in your browser.</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
