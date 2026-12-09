@@ -34,3 +34,7 @@ Open `index.html` in a modern browser.
 | `index.html` | Page structure |
 | `style.css` | Layout, responsive styles, and themes |
 | `app.js` | Task management and browser storage |
+
+## Live Demo
+
+[Open the live demo](https://ramakhaldoun.github.io/study-planner/)
